@@ -1,6 +1,7 @@
 .env
 .docker/
 data/media/*.mp4
+data/media/*.mov
 data/media/*.mkv
 data/media/*.webm
 data/cache/*.wav
