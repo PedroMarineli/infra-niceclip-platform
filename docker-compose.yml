@@ -162,6 +162,7 @@ services:
       - REDIS_URL=redis://redis:6379/0
       - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
       - COMPUTE_DEVICE=auto
+      - FAST_AI_MODE=${FAST_AI_MODE:-1}
     volumes:
       - "./data:/app/data"
     depends_on:
@@ -169,6 +170,23 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # MICROSSERVIÇO 6 (FLUTTER WEB / STUDIO): NLE 9:16 & DASHBOARD (:3000)
+  # ===========================================================================
+  flutter-niceclip-studio:
+    build:
+      context: ../flutter-niceclip-studio
+      dockerfile: Dockerfile
+    container_name: flutter-niceclip-studio
+    restart: unless-stopped
+    profiles: ["studio", "full"]
+    ports:
+      - "3000:80"
+    depends_on:
+      - go-niceclip-gateway
     networks:
       - niceclip-net
 
