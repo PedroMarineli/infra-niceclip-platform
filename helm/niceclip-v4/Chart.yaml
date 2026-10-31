@@ -4,3 +4,4 @@ description: Helm Chart de Produção da NiceClip v4.0 com Autoscaling KEDA orie
 type: application
 version: 4.0.0
 appVersion: "4.0.0"
+

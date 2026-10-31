@@ -71,3 +71,4 @@ spec:
         listName: "niceclip:queue:render"
         listLength: {{ .Values.keda.render.listLength | quote }}
 {{- end }}
+

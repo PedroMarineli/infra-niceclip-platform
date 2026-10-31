@@ -27,3 +27,4 @@ keda:
     minReplicaCount: 0
     maxReplicaCount: 8
     listLength: "1"
+

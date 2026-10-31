@@ -1,4 +1,5 @@
 .env
+.docker/
 data/media/*.mp4
 data/media/*.mkv
 data/media/*.webm

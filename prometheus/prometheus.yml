@@ -7,3 +7,4 @@ scrape_configs:
     metrics_path: '/metrics'
     static_configs:
       - targets: ['go-niceclip-gateway:8000']
+
