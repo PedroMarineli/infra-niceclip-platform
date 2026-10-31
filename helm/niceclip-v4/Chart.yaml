@@ -1,0 +1,6 @@
+apiVersion: v2
+name: niceclip-v4
+description: Helm Chart de Produção da NiceClip v4.0 com Autoscaling KEDA orientado a eventos Redis
+type: application
+version: 4.0.0
+appVersion: "4.0.0"

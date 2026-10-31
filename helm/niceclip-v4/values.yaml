@@ -1,0 +1,29 @@
+replicaCount:
+  gateway: 2
+
+redis:
+  address: "niceclip-redis:6379"
+
+postgres:
+  url: "postgres://niceclip:niceclip_secret@niceclip-postgres:5432/niceclip_v4?sslmode=disable"
+
+keda:
+  enabled: true
+  pollingInterval: 5
+  cooldownPeriod: 60
+  ingest:
+    minReplicaCount: 0
+    maxReplicaCount: 8
+    listLength: "1"
+  ai:
+    minReplicaCount: 0
+    maxReplicaCount: 4
+    listLength: "1"
+  curator:
+    minReplicaCount: 0
+    maxReplicaCount: 6
+    listLength: "2"
+  render:
+    minReplicaCount: 0
+    maxReplicaCount: 8
+    listLength: "1"

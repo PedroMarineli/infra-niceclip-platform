@@ -1,0 +1,58 @@
+{
+  "llm": {
+    "provider": "ollama",
+    "ollama_url": "http://localhost:11434",
+    "ollama_model": "qwen2.5:7b",
+    "gemini_api_key": null,
+    "groq_api_key": null,
+    "openai_api_key": null,
+    "temperature": 0.05,
+    "default_hashtags": [
+      "#gaming",
+      "#clutch",
+      "#streamer",
+      "#twitch",
+      "#shorts"
+    ]
+  },
+  "whisper": {
+    "default_model": "large-v3-turbo",
+    "device_preference": "auto",
+    "language": "pt",
+    "vad_filter": true,
+    "vad_threshold": 0.35,
+    "initial_prompt": "Transcrição de gameplay e live stream de FPS em português do Brasil. Termos e gírias: CS2, Valorant, clutch, rushar, defuse, plantou a spike, bomb A, bomb B, pixel, smurf, flick, hs, capa, call, eco, forcebuy, op, vandal, phantom, trollou, GG WP.\nTranscrição de gameplay de League of Legends em português do Brasil. Termos e gírias: LoL, gankar, ultar, gank, smite, baron, dragão, buff, nerf, feedar, trollou, minion, mid, top, bot, jungle, roaming, dive, tankar, GG WP.\nTranscrição de gameplay de Battle Royale e Free Fire em português. Termos e gírias: capa, rushar, dropa gelo, safe zone, lootear, squad, duo, solo, squad wiped, rusha neles, kit médico, mestre, dima, GG.",
+    "hf_token": null
+  },
+  "curator": {
+    "min_clip_duration": 15.0,
+    "max_clip_duration": 30.0,
+    "max_clips": 30,
+    "step_s": 4.0,
+    "min_clip_gap_s": 15.0,
+    "max_overlap_ratio": 0.3,
+    "content_mode": "gaming_action",
+    "tier_s_threshold": 95.0,
+    "tier_a_threshold": 75.0,
+    "hook_bonus_enabled": true,
+    "rms_bonus_enabled": true
+  },
+  "studio": {
+    "detect_facecam_default": true,
+    "use_blur_bg_default": false,
+    "default_caption_font": "Montserrat",
+    "default_caption_color": "#FFFFFF",
+    "default_highlight_color": "#FFE600",
+    "default_stroke_color": "#000000",
+    "default_stroke_width": 8,
+    "default_facecam_border_color": "#00E5FF",
+    "default_facecam_border_thickness": 0,
+    "default_facecam_circular": false,
+    "default_words_per_block": 1,
+    "default_animation_type": "pop-in",
+    "default_caption_position_y": 72,
+    "audio_normalize_default": false,
+    "preferred_encoder": "auto"
+  },
+  "youtube_cookies_path": null
+}

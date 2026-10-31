@@ -1,0 +1,73 @@
+{{- if .Values.keda.enabled }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: go-niceclip-ingest-scaler
+spec:
+  scaleTargetRef:
+    name: go-niceclip-ingest
+  pollingInterval: {{ .Values.keda.pollingInterval }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+  minReplicaCount: {{ .Values.keda.ingest.minReplicaCount }}
+  maxReplicaCount: {{ .Values.keda.ingest.maxReplicaCount }}
+  triggers:
+    - type: redis
+      metadata:
+        address: {{ .Values.redis.address | quote }}
+        listName: "niceclip:queue:ingest"
+        listLength: {{ .Values.keda.ingest.listLength | quote }}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: py-niceclip-ai-scaler
+spec:
+  scaleTargetRef:
+    name: py-niceclip-ai
+  pollingInterval: {{ .Values.keda.pollingInterval }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+  minReplicaCount: {{ .Values.keda.ai.minReplicaCount }}
+  maxReplicaCount: {{ .Values.keda.ai.maxReplicaCount }}
+  triggers:
+    - type: redis
+      metadata:
+        address: {{ .Values.redis.address | quote }}
+        listName: "niceclip:queue:ai"
+        listLength: {{ .Values.keda.ai.listLength | quote }}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: go-niceclip-curator-scaler
+spec:
+  scaleTargetRef:
+    name: go-niceclip-curator
+  pollingInterval: {{ .Values.keda.pollingInterval }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+  minReplicaCount: {{ .Values.keda.curator.minReplicaCount }}
+  maxReplicaCount: {{ .Values.keda.curator.maxReplicaCount }}
+  triggers:
+    - type: redis
+      metadata:
+        address: {{ .Values.redis.address | quote }}
+        listName: "niceclip:queue:curate"
+        listLength: {{ .Values.keda.curator.listLength | quote }}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: go-niceclip-render-scaler
+spec:
+  scaleTargetRef:
+    name: go-niceclip-render
+  pollingInterval: {{ .Values.keda.pollingInterval }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+  minReplicaCount: {{ .Values.keda.render.minReplicaCount }}
+  maxReplicaCount: {{ .Values.keda.render.maxReplicaCount }}
+  triggers:
+    - type: redis
+      metadata:
+        address: {{ .Values.redis.address | quote }}
+        listName: "niceclip:queue:render"
+        listLength: {{ .Values.keda.render.listLength | quote }}
+{{- end }}

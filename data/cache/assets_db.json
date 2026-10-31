@@ -1,0 +1,24 @@
+{
+  "asset_09888d94": {
+    "id": "asset_09888d94",
+    "name": "Screenshot 2026 08 21 155007",
+    "type": "image",
+    "filename": "1788185127003_ae81dd.png",
+    "url": "/media/user_assets/images/1788185127003_ae81dd.png",
+    "file_size_bytes": 26100,
+    "file_size_mb": 0.02,
+    "duration_sec": null,
+    "created_at": 1788185127.0047016
+  },
+  "asset_3a2c1b4b": {
+    "id": "asset_3a2c1b4b",
+    "name": "01 Beating",
+    "type": "sound",
+    "filename": "1788193773161_07cd13.wav",
+    "url": "http://localhost:8000/media/user_assets/sounds/1788193773161_07cd13.wav",
+    "file_size_bytes": 12289240,
+    "file_size_mb": 11.72,
+    "duration_sec": 21.33,
+    "created_at": 1788193773.2084272
+  }
+}

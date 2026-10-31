@@ -1,0 +1,7 @@
+.env
+data/media/*.mp4
+data/media/*.mkv
+data/media/*.webm
+data/cache/*.wav
+data/exports/*.mp4
+data/exports/*.ass

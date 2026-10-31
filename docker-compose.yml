@@ -1,0 +1,210 @@
+services:
+  # ===========================================================================
+  # CAMADA DE DADOS E MENSAGERIA (PostgreSQL + Redis)
+  # ===========================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: niceclip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-niceclip}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-niceclip_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-niceclip_v4}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-niceclip} -d ${POSTGRES_DB:-niceclip_v4}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - niceclip-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: niceclip-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # MICROSSERVIÇO 1 (GO): API GATEWAY, STREAMING HTTP 206 & WEBSOCKET HUB
+  # ===========================================================================
+  go-niceclip-gateway:
+    build:
+      context: ..
+      dockerfile: go-niceclip-gateway/Dockerfile
+    container_name: go-niceclip-gateway
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - DATA_DIR=/app/data
+      - REDIS_ADDR=redis:6379
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - RENDER_SERVICE_URL=http://go-niceclip-render:8001
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - "./data:/app/data"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8000/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # MICROSSERVIÇO 2 (GO): MOTOR DE RENDERIZAÇÃO FFMPEG GPU & ASS KARAOKÊ
+  # ===========================================================================
+  go-niceclip-render:
+    build:
+      context: ..
+      dockerfile: go-niceclip-render/Dockerfile
+    container_name: go-niceclip-render
+    restart: unless-stopped
+    profiles: ["workers", "full"]
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+      - DATA_DIR=/app/data
+      - REDIS_ADDR=redis:6379
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+    volumes:
+      - "./data:/app/data"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # MICROSSERVIÇO 3 (GO): INGESTÃO YT-DLP, EXTRAÇÃO WAV & MAPA ACÚSTICO RMS
+  # ===========================================================================
+  go-niceclip-ingest:
+    build:
+      context: ..
+      dockerfile: go-niceclip-ingest/Dockerfile
+    container_name: go-niceclip-ingest
+    restart: unless-stopped
+    profiles: ["workers", "full"]
+    environment:
+      - DATA_DIR=/app/data
+      - REDIS_ADDR=redis:6379
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+    volumes:
+      - "./data:/app/data"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # MICROSSERVIÇO 4 (GO): CURADORIA VIRAL (SCORER + LLM RERANKER/COPYWRITER)
+  # ===========================================================================
+  go-niceclip-curator:
+    build:
+      context: ..
+      dockerfile: go-niceclip-curator/Dockerfile
+    container_name: go-niceclip-curator
+    restart: unless-stopped
+    profiles: ["workers", "full"]
+    environment:
+      - DATA_DIR=/app/data
+      - REDIS_ADDR=redis:6379
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - "./data:/app/data"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # MICROSSERVIÇO 5 (PYTHON): WORKER NEURAL ISOLADO (FASTER-WHISPER + OPENCV)
+  # ===========================================================================
+  py-niceclip-ai:
+    build:
+      context: ../py-niceclip-ai
+      dockerfile: Dockerfile
+    container_name: py-niceclip-ai
+    restart: unless-stopped
+    profiles: ["workers", "full"]
+    environment:
+      - DATA_DIR=/app/data
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - COMPUTE_DEVICE=auto
+    volumes:
+      - "./data:/app/data"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - niceclip-net
+
+  # ===========================================================================
+  # OBSERVABILIDADE SRE (Prometheus + Grafana)
+  # ===========================================================================
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: niceclip-prometheus
+    restart: unless-stopped
+    profiles: ["monitoring", "full"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - "./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
+    networks:
+      - niceclip-net
+
+  grafana:
+    image: grafana/grafana:10.4.1
+    container_name: niceclip-grafana
+    restart: unless-stopped
+    profiles: ["monitoring", "full"]
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=niceclip
+    depends_on:
+      - prometheus
+    networks:
+      - niceclip-net
+
+volumes:
+  pg_data:
+  redis_data:
+
+networks:
+  niceclip-net:
+    driver: bridge
