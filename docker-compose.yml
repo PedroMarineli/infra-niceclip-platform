@@ -58,7 +58,6 @@ services:
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
     volumes:
       - "./data:/app/data"
-      - "${HOST_VIDEOS_DIR:-./data/media}:/host_videos:ro"
     depends_on:
       postgres:
         condition: service_healthy
@@ -91,7 +90,6 @@ services:
       - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
     volumes:
       - "./data:/app/data"
-      - "${HOST_VIDEOS_DIR:-./data/media}:/host_videos:ro"
     depends_on:
       postgres:
         condition: service_healthy
@@ -116,7 +114,6 @@ services:
       - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
     volumes:
       - "./data:/app/data"
-      - "${HOST_VIDEOS_DIR:-./data/media}:/host_videos:ro"
     depends_on:
       postgres:
         condition: service_healthy
@@ -142,7 +139,6 @@ services:
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
     volumes:
       - "./data:/app/data"
-      - "${HOST_VIDEOS_DIR:-./data/media}:/host_videos:ro"
     depends_on:
       postgres:
         condition: service_healthy
@@ -169,7 +165,6 @@ services:
       - FAST_AI_MODE=${FAST_AI_MODE:-1}
     volumes:
       - "./data:/app/data"
-      - "${HOST_VIDEOS_DIR:-./data/media}:/host_videos:ro"
     depends_on:
       postgres:
         condition: service_healthy
