@@ -1,0 +1,295 @@
+{
+  "window_sec": 0.5,
+  "max_motion": 0.1,
+  "mean_motion": 0.208,
+  "points": [
+    {
+      "time": 0.0,
+      "motion": 1.0
+    },
+    {
+      "time": 0.5,
+      "motion": 0.17
+    },
+    {
+      "time": 1.0,
+      "motion": 0.222
+    },
+    {
+      "time": 1.5,
+      "motion": 0.175
+    },
+    {
+      "time": 2.0,
+      "motion": 0.242
+    },
+    {
+      "time": 2.5,
+      "motion": 0.177
+    },
+    {
+      "time": 3.0,
+      "motion": 0.203
+    },
+    {
+      "time": 3.5,
+      "motion": 0.169
+    },
+    {
+      "time": 4.0,
+      "motion": 0.208
+    },
+    {
+      "time": 4.5,
+      "motion": 0.175
+    },
+    {
+      "time": 5.0,
+      "motion": 0.214
+    },
+    {
+      "time": 5.5,
+      "motion": 0.176
+    },
+    {
+      "time": 6.0,
+      "motion": 0.19
+    },
+    {
+      "time": 6.5,
+      "motion": 0.169
+    },
+    {
+      "time": 7.0,
+      "motion": 0.237
+    },
+    {
+      "time": 7.5,
+      "motion": 0.175
+    },
+    {
+      "time": 8.0,
+      "motion": 0.228
+    },
+    {
+      "time": 8.5,
+      "motion": 0.177
+    },
+    {
+      "time": 9.0,
+      "motion": 0.189
+    },
+    {
+      "time": 9.5,
+      "motion": 0.169
+    },
+    {
+      "time": 10.0,
+      "motion": 0.334
+    },
+    {
+      "time": 10.5,
+      "motion": 0.175
+    },
+    {
+      "time": 11.0,
+      "motion": 0.227
+    },
+    {
+      "time": 11.5,
+      "motion": 0.177
+    },
+    {
+      "time": 12.0,
+      "motion": 0.245
+    },
+    {
+      "time": 12.5,
+      "motion": 0.169
+    },
+    {
+      "time": 13.0,
+      "motion": 0.195
+    },
+    {
+      "time": 13.5,
+      "motion": 0.175
+    },
+    {
+      "time": 14.0,
+      "motion": 0.214
+    },
+    {
+      "time": 14.5,
+      "motion": 0.177
+    },
+    {
+      "time": 15.0,
+      "motion": 0.217
+    },
+    {
+      "time": 15.5,
+      "motion": 0.169
+    },
+    {
+      "time": 16.0,
+      "motion": 0.181
+    },
+    {
+      "time": 16.5,
+      "motion": 0.175
+    },
+    {
+      "time": 17.0,
+      "motion": 0.242
+    },
+    {
+      "time": 17.5,
+      "motion": 0.177
+    },
+    {
+      "time": 18.0,
+      "motion": 0.231
+    },
+    {
+      "time": 18.5,
+      "motion": 0.17
+    },
+    {
+      "time": 19.0,
+      "motion": 0.181
+    },
+    {
+      "time": 19.5,
+      "motion": 0.175
+    },
+    {
+      "time": 20.0,
+      "motion": 0.269
+    },
+    {
+      "time": 20.5,
+      "motion": 0.176
+    },
+    {
+      "time": 21.0,
+      "motion": 0.231
+    },
+    {
+      "time": 21.5,
+      "motion": 0.169
+    },
+    {
+      "time": 22.0,
+      "motion": 0.236
+    },
+    {
+      "time": 22.5,
+      "motion": 0.175
+    },
+    {
+      "time": 23.0,
+      "motion": 0.2
+    },
+    {
+      "time": 23.5,
+      "motion": 0.177
+    },
+    {
+      "time": 24.0,
+      "motion": 0.217
+    },
+    {
+      "time": 24.5,
+      "motion": 0.169
+    },
+    {
+      "time": 25.0,
+      "motion": 0.209
+    },
+    {
+      "time": 25.5,
+      "motion": 0.175
+    },
+    {
+      "time": 26.0,
+      "motion": 0.186
+    },
+    {
+      "time": 26.5,
+      "motion": 0.177
+    },
+    {
+      "time": 27.0,
+      "motion": 0.245
+    },
+    {
+      "time": 27.5,
+      "motion": 0.169
+    },
+    {
+      "time": 28.0,
+      "motion": 0.223
+    },
+    {
+      "time": 28.5,
+      "motion": 0.175
+    },
+    {
+      "time": 29.0,
+      "motion": 0.186
+    },
+    {
+      "time": 29.5,
+      "motion": 0.177
+    },
+    {
+      "time": 30.0,
+      "motion": 0.231
+    },
+    {
+      "time": 30.5,
+      "motion": 0.169
+    },
+    {
+      "time": 31.0,
+      "motion": 0.223
+    },
+    {
+      "time": 31.5,
+      "motion": 0.175
+    },
+    {
+      "time": 32.0,
+      "motion": 0.242
+    },
+    {
+      "time": 32.5,
+      "motion": 0.177
+    },
+    {
+      "time": 33.0,
+      "motion": 0.203
+    },
+    {
+      "time": 33.5,
+      "motion": 0.17
+    },
+    {
+      "time": 34.0,
+      "motion": 0.209
+    },
+    {
+      "time": 34.5,
+      "motion": 0.175
+    },
+    {
+      "time": 35.0,
+      "motion": 0.214
+    },
+    {
+      "time": 35.5,
+      "motion": 0.177
+    }
+  ]
+}
