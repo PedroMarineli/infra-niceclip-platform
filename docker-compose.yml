@@ -162,7 +162,7 @@ services:
       - REDIS_URL=redis://redis:6379/0
       - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
       - COMPUTE_DEVICE=auto
-      - FAST_AI_MODE=${FAST_AI_MODE:-1}
+      - FAST_AI_MODE=${FAST_AI_MODE:-0}
     volumes:
       - "./data:/app/data"
     depends_on:
@@ -185,6 +185,8 @@ services:
     profiles: ["studio", "full"]
     ports:
       - "3000:80"
+    volumes:
+      - "../flutter-niceclip-studio/web_dist:/usr/share/nginx/html:ro"
     depends_on:
       - go-niceclip-gateway
     networks:
