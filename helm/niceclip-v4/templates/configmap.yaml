@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: niceclip-config
+  labels:
+    {{- include "niceclip.labels" . | nindent 4 }}
+data:
+  DATA_DIR: {{ .Values.storage.mountPath | quote }}
+  REDIS_ADDR: {{ .Values.redis.address | quote }}
+  REDIS_URL: {{ printf "redis://%s/0" .Values.redis.address | quote }}
+  RENDER_SERVICE_URL: {{ printf "http://go-niceclip-render:%v" .Values.render.service.port | quote }}
+  OLLAMA_BASE_URL: {{ .Values.ollama.baseUrl | quote }}
+  COMPUTE_DEVICE: {{ .Values.ai.env.computeDevice | quote }}
+  FAST_AI_MODE: {{ .Values.ai.env.fastAiMode | quote }}

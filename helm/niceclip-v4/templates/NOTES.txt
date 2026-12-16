@@ -1,0 +1,16 @@
+NiceClip v4.0 foi implantado com sucesso!
+
+Componentes ativos:
+  - Gateway API / WS / Metrics : go-niceclip-gateway:{{ .Values.gateway.service.port }}
+  - Studio Web (NLE 9:16)      : flutter-niceclip-studio:{{ .Values.studio.service.port }}
+  - Render Worker              : go-niceclip-render:{{ .Values.render.service.port }}
+  - Curator Worker             : go-niceclip-curator:{{ .Values.curator.service.port }}
+  - Ingest Worker              : go-niceclip-ingest (fila Redis)
+  - AI Neural Worker           : py-niceclip-ai (fila Redis)
+{{- if .Values.keda.enabled }}
+  - KEDA ScaledObjects         : ATIVO (scale-to-zero habilitado nos 4 workers)
+{{- end }}
+
+Para testar localmente via port-forward:
+  kubectl port-forward svc/flutter-niceclip-studio 3000:{{ .Values.studio.service.port }}
+  kubectl port-forward svc/go-niceclip-gateway 8000:{{ .Values.gateway.service.port }}

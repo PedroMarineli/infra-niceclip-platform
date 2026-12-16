@@ -1,12 +1,177 @@
-replicaCount:
-  gateway: 2
+# =============================================================================
+# NiceClip v4.0 — Helm Chart Values
+# Produção / Staging / Local (Kind, k3s, Minikube, EKS/GKE)
+# =============================================================================
+
+nameOverride: ""
+fullnameOverride: ""
+
+global:
+  imageRegistry: ""
+  imagePullPolicy: IfNotPresent
+
+# Armazenamento compartilhado (/app/data) entre gateway, ingest, ai, curator e render.
+# Em clusters multi-node, use StorageClass com ReadWriteMany (ex: EFS, NFS, CephFS).
+# Em clusters single-node (k3s, Kind, Minikube), ReadWriteOnce funciona normalmente.
+storage:
+  enabled: true
+  existingClaim: ""
+  storageClassName: ""
+  accessMode: ReadWriteMany
+  size: 20Gi
+  mountPath: /app/data
+
+# =============================================================================
+# Camada de Dados & Mensageria
+# =============================================================================
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  port: 5432
+  auth:
+    username: niceclip
+    password: "change-me-in-production"
+    database: niceclip_v4
+  # Usado quando postgres.enabled=false (ex: RDS/CloudSQL externo)
+  externalUrl: ""
+  persistence:
+    enabled: true
+    size: 5Gi
+    storageClassName: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
 
 redis:
+  enabled: true
+  image: redis:7-alpine
+  port: 6379
+  # Endereço consumido pelos workers e pelo KEDA ScaledObject
   address: "niceclip-redis:6379"
+  persistence:
+    enabled: true
+    size: 2Gi
+    storageClassName: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
 
-postgres:
-  url: "postgres://niceclip:niceclip_secret@niceclip-postgres:5432/niceclip_v4?sslmode=disable"
+ollama:
+  baseUrl: "http://host.docker.internal:11434"
 
+# =============================================================================
+# Microsserviços da Aplicação
+# =============================================================================
+gateway:
+  replicaCount: 2
+  image:
+    repository: niceclip/go-niceclip-gateway
+    tag: "4.0.0"
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  metrics:
+    enabled: true
+
+render:
+  replicaCount: 1
+  image:
+    repository: niceclip/go-niceclip-render
+    tag: "4.0.0"
+  service:
+    type: ClusterIP
+    port: 8001
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+      # Descomente para habilitar aceleração NVIDIA NVENC no cluster:
+      # nvidia.com/gpu: 1
+
+ingest:
+  replicaCount: 1
+  image:
+    repository: niceclip/go-niceclip-ingest
+    tag: "4.0.0"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+curator:
+  replicaCount: 1
+  image:
+    repository: niceclip/go-niceclip-curator
+    tag: "4.0.0"
+  service:
+    type: ClusterIP
+    port: 8002
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ai:
+  replicaCount: 1
+  image:
+    repository: niceclip/py-niceclip-ai
+    tag: "4.0.0"
+  env:
+    computeDevice: "auto"
+    fastAiMode: "0"
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: "4"
+      memory: 6Gi
+      # Descomente para habilitar inferência CUDA no Faster-Whisper:
+      # nvidia.com/gpu: 1
+
+studio:
+  replicaCount: 2
+  image:
+    repository: niceclip/flutter-niceclip-studio
+    tag: "4.0.0"
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+# =============================================================================
+# Autoscaling Orientado a Eventos (KEDA)
+# =============================================================================
 keda:
   enabled: true
   pollingInterval: 5
@@ -28,3 +193,24 @@ keda:
     maxReplicaCount: 8
     listLength: "1"
 
+# =============================================================================
+# Ingress (NGINX / Traefik)
+# =============================================================================
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+    # nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    # nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+  hosts:
+    - host: niceclip.local
+      paths:
+        api: /api
+        media: /media
+        static: /static
+        ws: /ws
+        studio: /
+  tls: []
+  #  - secretName: niceclip-tls
+  #    hosts:
+  #      - niceclip.local
