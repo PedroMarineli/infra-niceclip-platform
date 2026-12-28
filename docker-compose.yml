@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-niceclip}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-niceclip_secret}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
       POSTGRES_DB: ${POSTGRES_DB:-niceclip_v4}
     ports:
       - "5432:5432"
@@ -53,7 +53,7 @@ services:
       - PORT=8000
       - DATA_DIR=/app/data
       - REDIS_ADDR=redis:6379
-      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
       - RENDER_SERVICE_URL=http://go-niceclip-render:8001
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
     volumes:
@@ -87,7 +87,7 @@ services:
       - PORT=8001
       - DATA_DIR=/app/data
       - REDIS_ADDR=redis:6379
-      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
     volumes:
       - "./data:/app/data"
     depends_on:
@@ -111,7 +111,7 @@ services:
     environment:
       - DATA_DIR=/app/data
       - REDIS_ADDR=redis:6379
-      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
     volumes:
       - "./data:/app/data"
     depends_on:
@@ -135,7 +135,7 @@ services:
     environment:
       - DATA_DIR=/app/data
       - REDIS_ADDR=redis:6379
-      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
     volumes:
       - "./data:/app/data"
@@ -160,7 +160,7 @@ services:
     environment:
       - DATA_DIR=/app/data
       - REDIS_URL=redis://redis:6379/0
-      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - DATABASE_URL=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
       - COMPUTE_DEVICE=auto
       - FAST_AI_MODE=${FAST_AI_MODE:-0}
     volumes:
@@ -227,7 +227,7 @@ services:
     restart: unless-stopped
     profiles: ["monitoring", "full"]
     environment:
-      - DATA_SOURCE_NAME=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:-niceclip_secret}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
+      - DATA_SOURCE_NAME=postgres://${POSTGRES_USER:-niceclip}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-niceclip_v4}?sslmode=disable
     depends_on:
       postgres:
         condition: service_healthy
